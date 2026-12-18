@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Mulder · Innovatie en open source</title>
+<meta name="claude:search" content="Persoonlijke portfoliowebsite van een gemeentelijke innovatiemanager met open source projecten van GitHub, een over-mij-sectie en een link naar LinkedIn. Lichte pagina met een kobaltblauwe kopband, schermafbeeldingen van de tools en kaarten per project. Ook wel portfolio, cv-site of homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Mark Mulder werkt aan innovatie bij gemeente Gooise Meren en bouwt handige, open source webtools. Bekijk mijn projecten op GitHub.">
+<meta property="og:title" content="Mark Mulder · Innovatie en open source">
+<meta property="og:description" content="Handige webtools voor gemeenten en daarbuiten. Open source, en je gegevens blijven bij jou.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6cbd'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:light-dark(#ffffff,#111113); --paper:light-dark(#f2f2f7,#1c1c1e); --ink:light-dark(#1d1d1f,#f5f5f7); --muted:light-dark(#636366,#a1a1a8); --line:light-dark(#e2e5eb,#2c2c2e);
+    --accent:light-dark(#0f6cbd,#8fbbe6); --band:#0f6cbd; --accent-2:#0a4d99; --sun:#dbe9f8;
+    --radius:14px; --max:1180px;
+    --serif: Manrope,system-ui,sans-serif;
+    --sans: Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px}
+  .skip:focus{left:8px}
+
+  header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font:800 20px/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:.2px}
+  .logo span{color:var(--accent-2)}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+  nav a:hover{color:var(--ink)}
+
+  .band{background:var(--band);color:#fff}
+  .hero{padding-top:72px;padding-bottom:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+  .hero .pic{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,30,.5);transform:rotate(1.2deg)}
+  .hero .pic img{display:block;width:100%;height:auto}
+  .band .btn{border-color:#fff;color:#fff}.band .btn.primary{background:#fff;color:var(--band)}
+  .band .lead{color:#dbe9f8 !important}
+  .hero h1{font:800 clamp(38px,5.4vw,64px)/1.05 var(--serif);margin:0 0 24px;letter-spacing:-.02em;max-width:14ch}
+  .hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:60ch;margin:0 0 34px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .contact{background:var(--band);color:#fff;border-top:0}.contact p{color:#dbe9f8 !important}.contact .btn{border-color:#fff;color:#fff}.contact .btn.primary{background:#fff;color:var(--band)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+  h2{font:800 clamp(30px,4vw,44px)/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);margin:0;max-width:52ch}
+
+  .featured{display:grid;gap:28px}
+  .feat{display:grid;grid-template-columns:1.25fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .feat:nth-child(even){grid-template-columns:1fr 1.25fr}
+  .feat:nth-child(even) .shot{order:2}
+  .shot{background:#dfe6ee;min-height:260px}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+  .feat .body{padding:34px 34px 30px;display:flex;flex-direction:column}
+  .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin:0 6px 6px 0}
+  .feat h3,.card h3{font:800 25px/1.2 var(--serif);margin:10px 0 10px}
+  .feat p,.card p{color:var(--muted);margin:0 0 18px}
+  .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
+  .links a{text-decoration:none}
+  .links a:hover{text-decoration:underline}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;display:flex;flex-direction:column}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+  .card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:22px}
+
+  .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+  .about .side{position:sticky;top:96px}
+  .photo{display:block;width:220px;height:220px;margin-bottom:18px}
+  .monogram{width:132px;height:132px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:700 48px/1 var(--serif);margin-bottom:22px}
+  .about p{margin:0 0 18px}
+  .facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+  .facts li{display:flex;gap:12px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:600;min-width:130px}
+
+  .contact{text-align:center;padding:84px 0 96px}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--muted);margin:0 auto 30px;max-width:50ch}
+  .contact .btns{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:820px){
+    nav ul{gap:14px}
+    .feat,.feat:nth-child(even){grid-template-columns:1fr}
+    .feat:nth-child(even) .shot{order:0}
+    .shot{max-height:300px}
+    .about{grid-template-columns:1fr;gap:20px}
+    .about .side{position:static}
+    .hero{padding-top:48px;padding-bottom:56px;grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+  @media (max-width:520px){ nav li.opt{display:none} .feat .body{padding:24px} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#projecten">Naar de projecten</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Mark Mulder<span>.</span></a>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#projecten">Projecten</a></li>
+        <li><a href="#over-mij">Over mij</a></li>
+        <li class="opt"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="band"><div class="hero wrap"><div>
+    <h1>Handige tools, gewoon in je browser.</h1>
+    <p class="lead">Ik ben Mark Mulder en ik werk aan innovatie bij gemeente Gooise Meren, met de focus op AI en open source. Ik bouw webtools die een klus makkelijker maken: van grip op je afdelingen tot reels maken en PDF's ondertekenen. Ze zijn open source, en je gegevens blijven bij jou.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projecten">Bekijk mijn projecten</a>
+      <a class="btn" href="https://www.linkedin.com/in/mark-mulder/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="https://github.com/mmulder82" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <div class="pic"><img src="img/imt.jpg" alt="De Informatiemanagement-tool: een dashboard met kengetallen en acties" width="1200" height="750"></div>
+  </div></div>
+
+  <section id="projecten">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projecten</h2>
+        <p>Alles staat open op GitHub. De meeste tools draaien direct in je browser, zonder installatie of account.</p>
+      </div>
+
+      <div class="featured">
+        <article class="feat">
+          <div class="shot"><img src="img/imt-organogram.jpg" alt="Het organogram in de Informatiemanagement-tool met sectoren en afdelingen" loading="lazy" width="1200" height="750"></div>
+          <div class="body">
+            <div><span class="tag">Gemeenten</span><span class="tag">HTML/JavaScript</span><span class="tag">EUPL-1.2</span></div>
+            <h3>Informatiemanagement-tool</h3>
+            <p>Eén overzichtelijke werkomgeving voor informatiemanagers bij gemeenten. Houd per afdeling bij wat er speelt, van activiteiten en acties tot processen, wetgeving en software, en houd grip op begroting, externe inhuur en functioneel beheer. Alles zit in één HTML-bestand.</p>
+            <div class="links">
+              <a href="https://mmulder82.github.io/informatiemanagement-tool/" target="_blank" rel="noopener">Open de tool ↗</a>
+              <a href="https://github.com/mmulder82/informatiemanagement-tool" target="_blank" rel="noopener">Broncode</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="shot"><img src="img/reelmaker.jpg" alt="Reelmaker met media, voorvertoning, instellingen en een tijdlijn" loading="lazy" width="1200" height="750"></div>
+          <div class="body">
+            <div><span class="tag">Video</span><span class="tag">JavaScript</span></div>
+            <h3>Reelmaker</h3>
+            <p>Maak reels in je browser. Knippen, inkorten, overgangen, tekst en muziek toevoegen, en daarna opslaan als MP4. Je bestanden blijven op je eigen computer, er wordt niets geüpload.</p>
+            <div class="links">
+              <a href="https://github.com/mmulder82/reelmaker" target="_blank" rel="noopener">Bekijk op GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="shot"><img src="img/lyrics.jpg" alt="Het stopmoment in Finish the lyrics: STOP! Maak de tekst af" loading="lazy" width="1200" height="900"></div>
+          <div class="body">
+            <div><span class="tag">Spel</span><span class="tag">Spotify</span></div>
+            <h3>Finish the lyrics</h3>
+            <p>Een muziekspel voor een feestje of clubavond. Een liedje uit jullie Spotify-playlist stopt vanzelf midden in de tekst, en een deelnemer maakt de zin af. De app zoekt zelf de songteksten erbij en kiest per liedje een stopmoment.</p>
+            <div class="links">
+              <a href="https://mmulder82.github.io/finish-the-lyrics/" target="_blank" rel="noopener">Speel het spel ↗</a>
+              <a href="https://github.com/mmulder82/finish-the-lyrics" target="_blank" rel="noopener">Broncode</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M7 15V9l2.5 3L12 9v6M15 12l2 3 2-3M17 9v6"/></svg></div>
+          <h3>Markdown Studio</h3>
+          <p>Lees en schrijf Markdown met live voorbeeld, en zet Word-documenten en PDF's om naar Markdown zodat AI ze snel kan lezen. Alles draait in je eigen browser.</p>
+          <div class="links">
+            <a href="https://mmulder82.github.io/markdown-studio/" target="_blank" rel="noopener">Open ↗</a>
+            <a href="https://github.com/mmulder82/markdown-studio" target="_blank" rel="noopener">Broncode</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+          <h3>PDF-tool</h3>
+          <p>PDF's samenvoegen, pagina's verslepen en draaien, ondertekenen en invullen, net als in Voorvertoning op de Mac. Bestanden worden nergens naartoe geüpload.</p>
+          <div class="links">
+            <a href="https://mmulder82.github.io/pdf-tool/" target="_blank" rel="noopener">Open ↗</a>
+            <a href="https://github.com/mmulder82/pdf-tool" target="_blank" rel="noopener">Broncode</a>
+          </div>
+        </article>
+
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+          <h3>Word-invoegtoepassing huisstijl</h3>
+          <p>Een Office-invoegtoepassing die de tekststijlen van de gemeentelijke huisstijl met één klik beschikbaar maakt in Word, ook in Word op het web.</p>
+          <div class="links">
+            <a href="https://github.com/mmulder82/gm-word-ribbon" target="_blank" rel="noopener">Bekijk op GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8L12 16.6 7 19.3l1-5.8-4-4 5.4-.9z"/></svg></div>
+          <h3>SVG invoegen in Word</h3>
+          <p>Een knop in het lint van Word voor het web die een SVG-icoon op de juiste hoogte en in de huisstijlkleur invoegt. Werkt ook in de desktopversies van Word.</p>
+          <div class="links">
+            <a href="https://github.com/mmulder82/word-online-addin" target="_blank" rel="noopener">Bekijk op GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="over-mij">
+    <div class="wrap about">
+      <div class="side">
+        <img class="photo" src="img/mark.png" alt="Portret van Mark Mulder" width="220" height="220">
+        <h2>Over mij</h2>
+      </div>
+      <div>
+        <p>Ik werk bij gemeente Gooise Meren op het vlak van innovatie. Ik kijk waar AI echt het verschil maakt: in het werk van onze ambtenaren, en voor de inwoners en ondernemers van Gooise Meren.</p>
+        <p>Daarnaast zorg ik voor een up-to-date IT-landschap binnen de gemeente. Dat doe ik met veel kennis van Common Ground en open source. Wat we als gemeente bouwen, maak ik zoveel mogelijk openbaar, zodat andere gemeenten het kunnen hergebruiken.</p>
+        <p>Die gedachte zie je terug in mijn projecten. Ze zijn simpel, werken in de browser zonder installatie, houden je gegevens bij jou en staan allemaal open op GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Zullen we kennismaken?</h2>
+      <p>Wil je sparren over AI, Common Ground of open source bij gemeenten, een van mijn tools gebruiken of samen iets bouwen? Stuur me een bericht op LinkedIn.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/mark-mulder/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Bekijk mijn LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/mmulder82" target="_blank" rel="noopener">Volg me op GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="jaar">2026</span> Mark Mulder</span>
+    <span>mark.mulder.tech</span>
+  </div>
+</footer>
+<script>document.getElementById('jaar').textContent=new Date().getFullYear();</script>
+</body>
+</html>
