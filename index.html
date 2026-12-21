@@ -24,7 +24,10 @@
   }
   :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
   *{box-sizing:border-box;min-width:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  .band a:focus-visible,.contact a:focus-visible{outline-color:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .links a,nav a{display:inline-block;padding:6px 0}
   body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
   a{color:var(--accent)}
   a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
@@ -45,14 +48,14 @@
   .hero .pic{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,30,.5);transform:rotate(1.2deg)}
   .hero .pic img{display:block;width:100%;height:auto}
   .band .btn{border-color:#fff;color:#fff}.band .btn.primary{background:#fff;color:var(--band)}
-  .band .lead{color:#dbe9f8 !important}
+  .band .lead{color:#fff !important}
   .hero h1{font:800 clamp(38px,5.4vw,64px)/1.05 var(--serif);margin:0 0 24px;letter-spacing:-.02em;max-width:14ch}
   .hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:60ch;margin:0 0 34px}
   .btns{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);transition:transform .15s,background .15s}
   .btn:hover{transform:translateY(-1px)}
   .btn.primary{background:var(--ink);color:var(--bg)}
-  .contact{background:var(--band);color:#fff;border-top:0}.contact p{color:#dbe9f8 !important}.contact .btn{border-color:#fff;color:#fff}.contact .btn.primary{background:#fff;color:var(--band)}
+  .contact{background:var(--band);color:#fff;border-top:0}.contact p{color:#fff !important}.contact .btn{border-color:#fff;color:#fff}.contact .btn.primary{background:#fff;color:var(--band)}
   .btn svg{width:18px;height:18px;fill:currentColor}
 
   section{padding:72px 0;border-top:1px solid var(--line)}
@@ -67,7 +70,7 @@
   .shot{background:#dfe6ee;min-height:260px}
   .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
   .feat .body{padding:34px 34px 30px;display:flex;flex-direction:column}
-  .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin:0 6px 6px 0}
+  .tag{display:inline-block;font-size:13px;color:light-dark(#0a4d99,#8fbbe6) !important;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin:0 6px 6px 0}
   .feat h3,.card h3{font:800 25px/1.2 var(--serif);margin:10px 0 10px}
   .feat p,.card p{color:var(--muted);margin:0 0 18px}
   .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
@@ -179,7 +182,7 @@
           <h3>Informatiemanagement-tool</h3>
           <p>De basis van de gereedschapskist. Eén overzichtelijke werkomgeving voor informatiemanagers bij gemeenten. Houd per afdeling bij wat er speelt, van activiteiten en acties tot processen, wetgeving en software, en houd grip op begroting, externe inhuur en functioneel beheer.</p>
           <div class="links">
-            <a href="https://mmulder82.github.io/informatiemanagement-tool/" target="_blank" rel="noopener">Open de tool ↗</a>
+            <a href="https://mmulder82.github.io/informatiemanagement-tool/" target="_blank" rel="noopener">Open de tool<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
             <a href="https://github.com/mmulder82/informatiemanagement-tool" target="_blank" rel="noopener">Broncode</a>
           </div>
         </div>
@@ -196,7 +199,7 @@
           <h3>PDF-tool</h3>
           <p>PDF's samenvoegen, pagina's verslepen en draaien, ondertekenen en invullen, net als in Voorvertoning op de Mac. Vanuit de Informatiemanagement-tool open je een bijlage met één klik, en met Terugzetten komt het resultaat terug als nieuwe bijlage.</p>
           <div class="links">
-            <a href="https://mmulder82.github.io/pdf-tool/" target="_blank" rel="noopener">Open ↗</a>
+            <a href="https://mmulder82.github.io/pdf-tool/" target="_blank" rel="noopener">Open<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
             <a href="https://github.com/mmulder82/pdf-tool" target="_blank" rel="noopener">Broncode</a>
           </div>
         </article>
@@ -205,7 +208,7 @@
           <h3>Markdown Studio</h3>
           <p>Zet Word-documenten en PDF's om naar Markdown, zodat AI ze snel kan lezen, en schrijf Markdown met live voorbeeld. Vanuit de Informatiemanagement-tool komt het .md-bestand als nieuwe bijlage terug, onder het origineel.</p>
           <div class="links">
-            <a href="https://mmulder82.github.io/markdown-studio/" target="_blank" rel="noopener">Open ↗</a>
+            <a href="https://mmulder82.github.io/markdown-studio/" target="_blank" rel="noopener">Open<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
             <a href="https://github.com/mmulder82/markdown-studio" target="_blank" rel="noopener">Broncode</a>
           </div>
         </article>
@@ -235,7 +238,7 @@
             <h3>Reelmaker</h3>
             <p>Maak reels in je browser. Knippen, inkorten, overgangen, tekst en muziek toevoegen, en daarna opslaan als MP4. Je bestanden blijven op je eigen computer, er wordt niets geüpload.</p>
             <div class="links">
-              <a href="https://mmulder82.github.io/reelmaker/" target="_blank" rel="noopener">Open Reelmaker ↗</a>
+              <a href="https://mmulder82.github.io/reelmaker/" target="_blank" rel="noopener">Open Reelmaker<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
               <a href="https://github.com/mmulder82/reelmaker" target="_blank" rel="noopener">Broncode</a>
             </div>
           </div>
@@ -248,7 +251,7 @@
             <h3>Finish the lyrics</h3>
             <p>Een muziekspel voor een feestje of clubavond. Een liedje uit jullie Spotify-playlist stopt vanzelf midden in de tekst, en een deelnemer maakt de zin af. De app zoekt zelf de songteksten erbij en kiest per liedje een stopmoment.</p>
             <div class="links">
-              <a href="https://mmulder82.github.io/finish-the-lyrics/" target="_blank" rel="noopener">Speel het spel ↗</a>
+              <a href="https://mmulder82.github.io/finish-the-lyrics/" target="_blank" rel="noopener">Speel het spel<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
               <a href="https://github.com/mmulder82/finish-the-lyrics" target="_blank" rel="noopener">Broncode</a>
             </div>
           </div>
@@ -261,7 +264,7 @@
           <h3>Word-invoegtoepassing huisstijl</h3>
           <p>Een Office-invoegtoepassing die de tekststijlen van de gemeentelijke huisstijl met één klik beschikbaar maakt in Word, ook in Word op het web.</p>
           <div class="links">
-            <a href="https://github.com/mmulder82/gm-word-ribbon" target="_blank" rel="noopener">Bekijk op GitHub ↗</a>
+            <a href="https://github.com/mmulder82/gm-word-ribbon" target="_blank" rel="noopener">Bekijk op GitHub<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
           </div>
         </article>
 
@@ -270,7 +273,7 @@
           <h3>SVG invoegen in Word</h3>
           <p>Een knop in het lint van Word voor het web die een SVG-icoon op de juiste hoogte en in de huisstijlkleur invoegt. Werkt ook in de desktopversies van Word.</p>
           <div class="links">
-            <a href="https://github.com/mmulder82/word-online-addin" target="_blank" rel="noopener">Bekijk op GitHub ↗</a>
+            <a href="https://github.com/mmulder82/word-online-addin" target="_blank" rel="noopener">Bekijk op GitHub<span aria-hidden="true"> ↗</span><span class="sr"> (opent in nieuw tabblad)</span></a>
           </div>
         </article>
       </div>
